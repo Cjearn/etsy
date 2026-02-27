@@ -22,20 +22,30 @@ description:
 [Your Description Here]
 """
     try:
-        # The user requested gemini-3.1-pro, so we will try that first. 
-        # If the model does not exist, we will safely fallback to the current pro model.
-        try:
-            model = genai.GenerativeModel('gemini-3.1-pro')
-            img = Image.open(image_path)
-            response = model.generate_content([prompt, img])
-            return response.text
-        except Exception:
-            model = genai.GenerativeModel('gemini-1.5-pro')
-            img = Image.open(image_path)
-            response = model.generate_content([prompt, img])
-            return response.text
+        img = Image.open(image_path)
+        # We will try the user's requested model first, then gracefully fall back to known working models
+        models_to_try = [
+            'gemini-3.1-pro', 
+            'gemini-1.5-pro-latest', 
+            'gemini-1.5-pro', 
+            'gemini-1.5-flash',
+            'gemini-pro-vision'
+        ]
+        
+        last_error = None
+        for model_name in models_to_try:
+            try:
+                model = genai.GenerativeModel(model_name)
+                response = model.generate_content([prompt, img])
+                if response and response.text:
+                    return response.text
+            except Exception as e:
+                last_error = e
+                continue
+                
+        return f"titlte :\nError generating title\ntags :\nError generating tags\ndescription:\nError from AI: None of the models worked. Last error: {str(last_error)}"
     except Exception as e:
-        return f"titlte :\nError generating title\ntags :\nError generating tags\ndescription:\nError from AI: {str(e)}"
+        return f"titlte :\nError generating title\ntags :\nError generating tags\ndescription:\nError reading image: {str(e)}"
 
 def optimize_images(upload_folder, processed_folder, base_name, keywords, api_key=None):
     """
