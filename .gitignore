@@ -1,0 +1,6 @@
+venv/
+uploads/
+processed/
+__pycache__/
+optimzed_images.zip
+*.zip

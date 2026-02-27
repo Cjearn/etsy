@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Crazy SEO Rank Platform</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="glass-container">
+        <header>
+            <h1>Team Crazy <span>SEO Rank</span></h1>
+            <p>Automated Image Optimization & Exif Keyword Injector</p>
+        </header>
+
+        <form id="uploadForm" enctype="multipart/form-data">
+            
+            <section class="step-card">
+                <div class="step-header">
+                    <span class="step-number">1</span>
+                    <h2>Upload Images</h2>
+                </div>
+                <div class="drop-zone" id="dropZone">
+                    <span class="drop-icon">📸</span>
+                    <p>Drag & Drop your images here or <span class="highlight">Browse</span></p>
+                    <input type="file" name="images" id="fileInput" multiple accept="image/png, image/jpeg, image/jpg" required>
+                    <div id="fileList" class="file-list"></div>
+                </div>
+            </section>
+
+            <section class="step-card">
+                <div class="step-header">
+                    <span class="step-number">2</span>
+                    <h2>Main Keyword (Filename)</h2>
+                </div>
+                <div class="input-group">
+                    <label for="baseName">Enter the main keyword for renaming (e.g., buy-leather-bags):</label>
+                    <input type="text" id="baseName" name="baseName" placeholder="buy-leather-bags" required>
+                </div>
+            </section>
+
+            <section class="step-card">
+                <div class="step-header">
+                    <span class="step-number">3</span>
+                    <h2>Inject EXIF Metadata</h2>
+                </div>
+                <div class="input-group">
+                    <label>Upload a keywords list (.txt, one per line):</label>
+                    <input type="file" name="keywordsFile" id="keywordsFile" accept=".txt">
+                </div>
+                <div class="divider">OR</div>
+                <div class="input-group">
+                    <label for="manualKeywords">Enter keywords manually (comma separated):</label>
+                    <textarea id="manualKeywords" name="manualKeywords" rows="3" placeholder="leather bag, buy bag online, cheap bags..."></textarea>
+                </div>
+            </section>
+
+            <button type="submit" id="submitBtn" class="glow-on-hover">
+                <span class="btn-text">Optimize Images</span>
+                <span class="loader hidden"></span>
+            </button>
+        </form>
+
+        <div id="resultSection" class="result-section hidden">
+            <div class="success-icon">✨</div>
+            <h3>Optimization Complete!</h3>
+            <div id="resultMessages" class="result-messages"></div>
+            <a id="downloadBtn" class="download-btn" href="#">Download ZIP Archive</a>
+            <button id="resetBtn" class="reset-btn">Optimize More Images</button>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
