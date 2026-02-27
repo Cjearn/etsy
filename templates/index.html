@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
     <div class="bg-animation"></div>
     <div class="glass-container">
@@ -17,7 +19,7 @@
         </header>
 
         <form id="uploadForm" enctype="multipart/form-data">
-            
+
             <section class="step-card">
                 <div class="step-header">
                     <span class="step-number">1</span>
@@ -26,7 +28,8 @@
                 <div class="drop-zone" id="dropZone">
                     <span class="drop-icon">📸</span>
                     <p>Drag & Drop your images here or <span class="highlight">Browse</span></p>
-                    <input type="file" name="images" id="fileInput" multiple accept="image/png, image/jpeg, image/jpg" required>
+                    <input type="file" name="images" id="fileInput" multiple accept="image/png, image/jpeg, image/jpg"
+                        required>
                     <div id="fileList" class="file-list"></div>
                 </div>
             </section>
@@ -54,7 +57,20 @@
                 <div class="divider">OR</div>
                 <div class="input-group">
                     <label for="manualKeywords">Enter keywords manually (comma separated):</label>
-                    <textarea id="manualKeywords" name="manualKeywords" rows="3" placeholder="leather bag, buy bag online, cheap bags..."></textarea>
+                    <textarea id="manualKeywords" name="manualKeywords" rows="3"
+                        placeholder="leather bag, buy bag online, cheap bags..."></textarea>
+                </div>
+            </section>
+
+            <section class="step-card">
+                <div class="step-header">
+                    <span class="step-number">4</span>
+                    <h2>Gemini AI Product Generation</h2>
+                </div>
+                <div class="input-group">
+                    <label for="apiKey">Gemini API Key (Generates Title, Description & Tags using
+                        gemini-3.1-pro):</label>
+                    <input type="password" id="apiKey" name="apiKey" placeholder="AIzaSy...">
                 </div>
             </section>
 
@@ -76,4 +92,5 @@
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
+
 </html>

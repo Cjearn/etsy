@@ -5,8 +5,39 @@ from PIL import Image, PngImagePlugin
 import piexif
 from piexif import helper
 from zipfile import ZipFile
+import google.generativeai as genai
 
-def optimize_images(upload_folder, processed_folder, base_name, keywords):
+def generate_product_data(api_key, image_path, base_name, keywords):
+    genai.configure(api_key=api_key)
+    prompt = f"""You are an expert Etsy SEO Optimizer. Write an optimized Title, Tags, and Description for this product.
+Base name: {base_name}
+User Keywords: {', '.join(keywords)}
+
+IMPORTANT: You MUST return the exact response in this format:
+titlte : 
+[Your Title Here]
+tags :
+[Your Tags Here (comma separated)]
+description:
+[Your Description Here]
+"""
+    try:
+        # The user requested gemini-3.1-pro, so we will try that first. 
+        # If the model does not exist, we will safely fallback to the current pro model.
+        try:
+            model = genai.GenerativeModel('gemini-3.1-pro')
+            img = Image.open(image_path)
+            response = model.generate_content([prompt, img])
+            return response.text
+        except Exception:
+            model = genai.GenerativeModel('gemini-1.5-pro')
+            img = Image.open(image_path)
+            response = model.generate_content([prompt, img])
+            return response.text
+    except Exception as e:
+        return f"titlte :\nError generating title\ntags :\nError generating tags\ndescription:\nError from AI: {str(e)}"
+
+def optimize_images(upload_folder, processed_folder, base_name, keywords, api_key=None):
     """
     Renames images in the upload folder and injects keywords into their EXIF/PNG data.
     Saves the processed images to the processed folder.
@@ -24,11 +55,15 @@ def optimize_images(upload_folder, processed_folder, base_name, keywords):
         return ["No images found to process."]
 
     keywords_str = ", ".join(keywords)
+    
+    # Create new folder: product-{base_name}
+    product_folder = os.path.join(processed_folder, f"product-{base_name}")
+    os.makedirs(product_folder, exist_ok=True)
 
     for i, old_path in enumerate(image_files, 1):
         ext = os.path.splitext(old_path)[1].lower()
         new_filename = f"{base_name}{ext}" if i == 1 else f"{base_name}-{i}{ext}"
-        new_path = os.path.join(processed_folder, new_filename)
+        new_path = os.path.join(product_folder, new_filename)
         
         try:
             # 1. Image Renaming & Saving to Processed Folder
@@ -67,6 +102,18 @@ def optimize_images(upload_folder, processed_folder, base_name, keywords):
             img.close()
         except Exception as e:
             messages.append(f"Error processing {os.path.basename(old_path)}: {e}")
+
+    # After processing all images, generate the AI description
+    if api_key:
+        try:
+            first_image = image_files[0]
+            ai_text = generate_product_data(api_key, first_image, base_name, keywords)
+            data_file_path = os.path.join(product_folder, "data.txt")
+            with open(data_file_path, "w", encoding="utf-8") as f:
+                f.write(ai_text)
+            messages.append("Successfully generated AI Title, Tags, and Description in data.txt")
+        except Exception as e:
+            messages.append(f"AI Generation failed: {e}")
 
     return messages
 

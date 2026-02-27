@@ -58,8 +58,10 @@ def handle_upload():
     if not keywords:
         return jsonify({'error': 'Keywords are required (either via file or text).'}), 400
 
+    api_key = request.form.get('apiKey', '').strip()
+
     # Process Images
-    messages = optimize_images(UPLOAD_FOLDER, PROCESSED_FOLDER, base_name, keywords)
+    messages = optimize_images(UPLOAD_FOLDER, PROCESSED_FOLDER, base_name, keywords, api_key)
     
     # Create ZIP
     create_zip_archive(PROCESSED_FOLDER, ZIP_PATH)

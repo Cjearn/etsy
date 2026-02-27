@@ -2,3 +2,4 @@ Flask
 Pillow
 piexif
 Werkzeug
+google-generativeai
