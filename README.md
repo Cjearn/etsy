@@ -14,9 +14,20 @@ Originally built as command-line scripts (`code.py` and `injector.py`), this too
 
 ## How to Use
 
-1. Ensure **Python** is installed on your Windows machine and available in your `PATH`.
+### On Windows
+1. Ensure **Python** is installed on your machine and available in your `PATH`.
 2. Double-click the `start.bat` file.
    - The launcher will automatically create a virtual environment, install necessary libraries from `requirements.txt`, start a local Flask server, and open your default web browser to the application page.
+
+### On Mac/Linux
+1. Ensure **Python 3** is installed on your system.
+2. Open your Terminal, navigate to the project folder, and run:
+   ```bash
+   chmod +x start.sh
+   ./start.sh
+   ```
+
+### Application Interface (All Platforms)
 3. In the web interface:
    - **Upload Images**: Drag and drop your product images (`.jpg`, `.jpeg`, `.png`).
    - **Main Keyword**: Enter the main anchor keyword you want the filenames rename to.
